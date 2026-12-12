@@ -18,13 +18,13 @@ jobs:
     timeout-minutes: 10
 
     steps:
-      - name: Generate monochrome github-contribution-grid-snake.svg
+      - name: Generate cyber-cyan github-contribution-grid-snake.svg
         uses: Platane/snk/svg-only@v3
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
-            dist/github-contribution-grid-snake.svg?color_snake=09090b&color_dots=f4f4f5,d4d4d8,a1a1aa,52525b,09090b
-            dist/github-contribution-grid-snake-dark.svg?color_snake=ffffff&color_dots=18181b,3f3f46,71717a,a1a1aa,f4f4f5
+            dist/github-contribution-grid-snake.svg?color_snake=0891b2&color_dots=ecfeff,cffafe,67e8f9,06b6d4,0e7490
+            dist/github-contribution-grid-snake-dark.svg?color_snake=00f5d4&color_dots=0f172a,164e63,0891b2,06b6d4,22d3ee
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
