@@ -24,6 +24,13 @@
   <img src="https://img.shields.io/badge/Location-China-0891b2?style=for-the-badge&labelColor=070b14&logo=googlemaps&logoColor=22d3ee" alt="Location" />
 </div>
 
+<br/>
+
+<!-- 置顶黄金位：Gemini-Cat // 星芒猫 赛博青电子宠物养成卡片（每日自动更新） -->
+<div align="center">
+  <img src="./assets/gemini-pet.svg" alt="Gemini-Cat Cyber Pet" width="92%" />
+</div>
+
 ---
 
 ### 01 // About Me
@@ -70,33 +77,7 @@ const anbi = {
 
 ---
 
-### 03 // Featured Projects
-
-<div align="center">
-  <a href="https://github.com/Oct-Madeline/skadi">
-    <img src="https://github-readme-stats.vercel.app/api/pin/?username=Oct-Madeline&repo=skadi&bg_color=070b14&title_color=22d3ee&icon_color=00f5d4&text_color=cbd5e1&border_color=164e63" alt="skadi" />
-  </a>
-  <a href="https://github.com/Oct-Madeline/web">
-    <img src="https://github-readme-stats.vercel.app/api/pin/?username=Oct-Madeline&repo=web&bg_color=070b14&title_color=22d3ee&icon_color=00f5d4&text_color=cbd5e1&border_color=164e63" alt="web" />
-  </a>
-  <a href="https://github.com/Oct-Madeline/labor-day">
-    <img src="https://github-readme-stats.vercel.app/api/pin/?username=Oct-Madeline&repo=labor-day&bg_color=070b14&title_color=22d3ee&icon_color=00f5d4&text_color=cbd5e1&border_color=164e63" alt="labor-day" />
-  </a>
-</div>
-
----
-
-### 04 // Trophies
-
-<div align="center">
-  <a href="https://github.com/ryo-ma/github-profile-trophy">
-    <img src="https://github-profile-trophy.vercel.app/?username=Oct-Madeline&theme=algolia&no-frame=true&no-bg=true&margin-w=10&margin-h=10&column=6" alt="GitHub Trophies" />
-  </a>
-</div>
-
----
-
-### 05 // Analytics
+### 03 // Analytics
 
 <div align="center">
   <img height="175" src="https://github-readme-stats.vercel.app/api?username=Oct-Madeline&show_icons=true&bg_color=070b14&title_color=22d3ee&icon_color=00f5d4&text_color=cbd5e1&border_color=164e63&include_all_commits=true&count_private=true" alt="GitHub Stats" />
@@ -109,15 +90,9 @@ const anbi = {
   <img src="https://streak-stats.demolab.com?user=Oct-Madeline&background=070b14&border=164e63&stroke=164e63&ring=00f5d4&fire=22d3ee&currStreakNum=ffffff&sideNums=e2f8ff&currStreakLabel=22d3ee&sideLabels=38bdf8&dates=64748b" alt="GitHub Streak" />
 </div>
 
-<br/>
-
-<div align="center">
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=Oct-Madeline&bg_color=070b14&color=cbd5e1&line=00f5d4&point=22d3ee&area=true&area_color=06b6d4&hide_border=true" alt="Activity Graph" width="96%" />
-</div>
-
 ---
 
-### 06 // Contribution Snake
+### 04 // GitHub Activity Graph
 
 <div align="center">
   <picture>
@@ -127,9 +102,15 @@ const anbi = {
   </picture>
 </div>
 
+<br/>
+
+<div align="center">
+  <img src="./profile-3d-contrib/profile-cyber-cyan-animate.svg" alt="GitHub 3D Contribution Graph" width="96%" />
+</div>
+
 ---
 
-### 07 // Quote & Connect
+### 05 // Quote & Connect
 
 <div align="center">
   <img src="https://quotes-github-readme.vercel.app/api?type=horizontal&theme=algolia" alt="Random Dev Quote" />
