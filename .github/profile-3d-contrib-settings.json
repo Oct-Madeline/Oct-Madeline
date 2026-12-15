@@ -1,0 +1,17 @@
+{
+  "type": "normal",
+  "fileName": "profile-cyber-cyan-animate.svg",
+  "backgroundColor": "#070b14",
+  "foregroundColor": "#cbd5e1",
+  "strongColor": "#22d3ee",
+  "weakColor": "#64748b",
+  "radarColor": "#00f5d4",
+  "growingAnimation": true,
+  "contribColors": [
+    "#0f172a",
+    "#164e63",
+    "#0891b2",
+    "#06b6d4",
+    "#00f5d4"
+  ]
+}
