@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="228" viewBox="0 0 760 228" role="img" aria-label="Gemini-Cat Cyber Pet">
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="228" viewBox="0 0 760 228" role="img" aria-label="极其猫 赛博电子宠物">
   <defs>
     <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#050914"/>
@@ -27,6 +27,7 @@
     </filter>
     <style>
       .mono { font-family: 'Fira Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+      .cn { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', sans-serif; }
       .cat-bob { animation: bob 2.6s ease-in-out infinite; transform-origin: 120px 140px; }
       .tail-wag { animation: wag 1.8s ease-in-out infinite; transform-origin: 162px 158px; }
       .paw-tap { animation: tap 0.9s steps(2, end) infinite; }
@@ -77,7 +78,6 @@
       }
     </style>
   </defs>
-
   <rect x="2" y="2" width="756" height="224" rx="14" fill="url(#bgGrad)" stroke="#164e63" stroke-width="1.6"/>
   <rect x="2" y="2" width="756" height="224" rx="14" fill="url(#scanlines)"/>
 
@@ -86,8 +86,8 @@
   <circle cx="22" cy="18" r="4.5" fill="#00f5d4" class="pulse-dot"/>
   <circle cx="38" cy="18" r="4.5" fill="#06b6d4" fill-opacity="0.7"/>
   <circle cx="54" cy="18" r="4.5" fill="#164e63"/>
-  <text x="72" y="22" class="mono" font-size="11.5" font-weight="600" fill="#22d3ee" letter-spacing="0.8">GEMINI-CAT // PET_OS v2.0</text>
-  <text x="740" y="22" text-anchor="end" class="mono" font-size="10.5" fill="#64748b">SYNCED 2026-12-15 15:54 CST</text>
+  <text x="72" y="22" class="cn" font-size="12" font-weight="600" fill="#22d3ee" letter-spacing="0.6">极其猫 // NEKO_OS v2.0 ✦</text>
+  <text x="740" y="22" text-anchor="end" class="mono" font-size="10.5" fill="#64748b">SYNCED 2026-12-15 16:24 CST</text>
 
   <rect x="18" y="48" width="206" height="162" rx="10" fill="#040914" stroke="#164e63" stroke-width="1"/>
   <ellipse cx="121" cy="184" rx="60" ry="10" fill="#06b6d4" fill-opacity="0.16"/>
@@ -147,36 +147,36 @@
     <rect x="119" y="128" width="4" height="4" fill="#38bdf8"/>
   </g>
 
-  <text x="121" y="201" text-anchor="middle" class="mono" font-size="11" font-weight="600" fill="#cbd5e1">GEMINI-CAT · #OCT-MADELINE</text>
+  <text x="121" y="201" text-anchor="middle" class="cn" font-size="11.5" font-weight="600" fill="#cbd5e1">极其猫 · #Oct-Madeline</text>
 
   <g transform="translate(242, 48)">
-    <text x="0" y="18" class="mono" font-size="17" font-weight="700" fill="#e0f2fe">LV.03</text>
-    <text x="64" y="18" class="mono" font-size="13" fill="#94a3b8">CYBER COMPANION</text>
+    <text x="0" y="18" class="mono" font-size="17" font-weight="700" fill="#e0f2fe">LV.04</text>
+    <text x="64" y="18" class="cn" font-size="13" fill="#94a3b8">星芒猫耳 · 赛博搭档</text>
 
-    <rect x="364" y="2" width="134" height="22" rx="11" fill="#082f49" stroke="#22d3ee" stroke-width="1"/>
-    <circle cx="378" cy="13" r="3.5" fill="#22d3ee" class="pulse-dot"/>
-    <text x="388" y="17" class="mono" font-size="10.5" font-weight="600" fill="#e0f2fe">DEEP FOCUS</text>
+    <rect x="364" y="2" width="134" height="22" rx="11" fill="#082f49" stroke="#00f5d4" stroke-width="1"/>
+    <circle cx="378" cy="13" r="3.5" fill="#00f5d4" class="pulse-dot"/>
+    <text x="388" y="17" class="cn" font-size="11" font-weight="600" fill="#e0f2fe">极其爆肝中 ⚡</text>
 
-    <text x="0" y="45" class="mono" font-size="11" fill="#94a3b8">EXP PROGRESS</text>
-    <text x="498" y="45" text-anchor="end" class="mono" font-size="11" fill="#22d3ee">308 XP (96%)</text>
+    <text x="0" y="45" class="cn" font-size="11" fill="#94a3b8">成长经验值 (EXP)</text>
+    <text x="498" y="45" text-anchor="end" class="mono" font-size="11" fill="#22d3ee">356 XP (17%)</text>
     <rect x="0" y="53" width="498" height="10" rx="5" fill="#0f172a" stroke="#164e63" stroke-width="1"/>
-    <rect x="2" y="55" width="474" height="6" rx="3" fill="url(#cyanBar)"/>
+    <rect x="2" y="55" width="84" height="6" rx="3" fill="url(#cyanBar)"/>
 
     <g transform="translate(0, 76)">
       <rect x="0" y="0" width="158" height="44" rx="8" fill="#040914" stroke="#164e63" stroke-width="1"/>
-      <text x="12" y="17" class="mono" font-size="10" fill="#64748b">CONTRIBUTIONS (1Y)</text>
-      <text x="12" y="35" class="mono" font-size="16" font-weight="700" fill="#00f5d4">14</text>
+      <text x="12" y="17" class="cn" font-size="10.5" fill="#64748b">近一年投喂 (1Y)</text>
+      <text x="12" y="36" class="mono" font-size="16" font-weight="700" fill="#00f5d4">18</text>
 
       <rect x="170" y="0" width="158" height="44" rx="8" fill="#040914" stroke="#164e63" stroke-width="1"/>
-      <text x="182" y="17" class="mono" font-size="10" fill="#64748b">LAST 7 DAYS</text>
-      <text x="182" y="35" class="mono" font-size="16" font-weight="700" fill="#22d3ee">+12</text>
+      <text x="182" y="17" class="cn" font-size="10.5" fill="#64748b">近 7 天活跃</text>
+      <text x="182" y="36" class="mono" font-size="16" font-weight="700" fill="#22d3ee">+16</text>
 
       <rect x="340" y="0" width="158" height="44" rx="8" fill="#040914" stroke="#164e63" stroke-width="1"/>
-      <text x="352" y="17" class="mono" font-size="10" fill="#64748b">ACTIVE STREAK</text>
-      <text x="352" y="35" class="mono" font-size="16" font-weight="700" fill="#38bdf8">1 DAYS</text>
+      <text x="352" y="17" class="cn" font-size="10.5" fill="#64748b">连续陪伴</text>
+      <text x="352" y="36" class="mono" font-size="16" font-weight="700" fill="#38bdf8">1 DAYS</text>
     </g>
 
     <rect x="0" y="130" width="498" height="32" rx="8" fill="#040914" stroke="#164e63" stroke-width="1"/>
-    <text x="12" y="150" class="mono" font-size="11.5" fill="#cbd5e1"><tspan fill="#00f5d4">&gt;_</tspan> Tap-tap-tap... Crafting clean cyber code with Anbi!<tspan fill="#22d3ee" class="cursor-blink"> _</tspan></text>
+    <text x="12" y="150" class="cn" font-size="12" fill="#e2f8ff"><tspan class="mono" fill="#00f5d4">&gt;_</tspan> 显卡风扇为你轰鸣！今天也是极其极其极其高产的一天喵～<tspan class="mono cursor-blink" fill="#22d3ee"> _</tspan></text>
   </g>
 </svg>
