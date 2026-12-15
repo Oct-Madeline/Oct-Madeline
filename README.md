@@ -26,9 +26,9 @@
 
 <br/>
 
-<!-- 置顶黄金位：Gemini-Cat // 星芒猫 赛博青电子宠物养成卡片（每日自动更新） -->
+<!-- 置顶黄金位：极其猫 赛博电子宠物（每日自动更新） -->
 <div align="center">
-  <img src="./assets/gemini-pet.svg" alt="Gemini-Cat Cyber Pet" width="92%" />
+  <img src="./assets/gemini-pet.svg" alt="极其猫 赛博电子宠物" width="92%" />
 </div>
 
 ---
@@ -93,16 +93,6 @@ const anbi = {
 ---
 
 ### 04 // GitHub Activity Graph
-
-<div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Oct-Madeline/Oct-Madeline/output/github-contribution-grid-snake-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Oct-Madeline/Oct-Madeline/output/github-contribution-grid-snake.svg" />
-    <img alt="github contribution grid snake animation" src="https://raw.githubusercontent.com/Oct-Madeline/Oct-Madeline/output/github-contribution-grid-snake-dark.svg" />
-  </picture>
-</div>
-
-<br/>
 
 <div align="center">
   <img src="./profile-3d-contrib/profile-cyber-cyan-animate.svg" alt="GitHub 3D Contribution Graph" width="96%" />
