@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate an animated Cyber-Cyan Pixel Gemini-Cat SVG pet for GitHub Profile."""
+"""Generate an animated Cyber-Cyan Pixel 极其猫 SVG pet for GitHub Profile."""
 
 from __future__ import annotations
 
@@ -7,7 +7,6 @@ import datetime as dt
 import json
 import math
 import os
-import urllib.error
 import urllib.request
 from pathlib import Path
 from typing import Any
@@ -20,10 +19,10 @@ OUTPUT_PATH = Path(__file__).resolve().parent.parent / "assets" / "gemini-pet.sv
 def fetch_github_stats(username: str, token: str) -> dict[str, Any]:
     """Fetch yearly & 7-day contributions via GraphQL (with REST fallback)."""
     stats: dict[str, Any] = {
-        "total_contributions": 12,
-        "week_contributions": 4,
-        "streak_days": 2,
-        "public_repos": 4,
+        "total_contributions": 14,
+        "week_contributions": 12,
+        "streak_days": 1,
+        "public_repos": 5,
         "followers": 1,
     }
 
@@ -54,7 +53,7 @@ def fetch_github_stats(username: str, token: str) -> dict[str, Any]:
             headers={
                 "Authorization": f"Bearer {token}",
                 "Content-Type": "application/json",
-                "User-Agent": "gemini-pet-generator",
+                "User-Agent": "jiqimao-pet-generator",
             },
             method="POST",
         )
@@ -89,7 +88,7 @@ def fetch_github_stats(username: str, token: str) -> dict[str, Any]:
     try:
         req = urllib.request.Request(
             f"https://api.github.com/users/{username}",
-            headers={"User-Agent": "gemini-pet-generator"},
+            headers={"User-Agent": "jiqimao-pet-generator"},
         )
         with urllib.request.urlopen(req, timeout=10) as resp:
             u = json.loads(resp.read().decode("utf-8"))
@@ -117,24 +116,24 @@ def compute_pet_state(stats: dict[str, Any]) -> dict[str, Any]:
 
     if week >= 15 or streak >= 5:
         mood_code = "OVERDRIVE"
-        mood_label = "HYPER CODING"
+        mood_label = "极其爆肝中 ⚡"
         mood_badge = "#00f5d4"
-        dialogue = "Turbo purring! Commits are flowing like neon light ~"
+        dialogue = "显卡风扇为你轰鸣！今天也是极其极其极其高产的一天喵～"
     elif week >= 4 or streak >= 2:
         mood_code = "FOCUSED"
-        mood_label = "DEEP FOCUS"
+        mood_label = "极其专注中 ✦"
         mood_badge = "#22d3ee"
-        dialogue = "Tap-tap-tap... Crafting clean cyber code with Anbi!"
+        dialogue = "猫爪接住指令！正陪安比极其认真地写赛博代码喵～"
     elif week >= 1:
         mood_code = "CRUISING"
-        mood_label = "CHILL CRUISE"
+        mood_label = "巡航摸鱼中 ☕"
         mood_badge = "#38bdf8"
-        dialogue = "Sipping cyber coffee &amp; watching the stars blink."
+        dialogue = "晃晃尾巴喝口赛博咖啡，灵感随时极其降临喵♪"
     else:
         mood_code = "STANDBY"
-        mood_label = "RECHARGING"
+        mood_label = "待机充电中 🌙"
         mood_badge = "#67e8f9"
-        dialogue = "Charging neon batteries... Push a commit to feed me!"
+        dialogue = "极其猫能量告急喵…快 push 一个 commit 投喂本喵吧！"
 
     return {
         "level": level,
@@ -149,7 +148,9 @@ def compute_pet_state(stats: dict[str, Any]) -> dict[str, Any]:
 
 def render_svg(stats: dict[str, Any], pet: dict[str, Any]) -> str:
     now_str = (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=8)).strftime("%Y-%m-%d %H:%M CST")
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="760" height="228" viewBox="0 0 760 228" role="img" aria-label="Gemini-Cat Cyber Pet">
+    bar_fill_w = max(16, int(round(494 * pet["exp_pct"] / 100)))
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="760" height="228" viewBox="0 0 760 228" role="img" aria-label="极其猫 赛博电子宠物">
   <defs>
     <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#050914"/>
@@ -178,6 +179,7 @@ def render_svg(stats: dict[str, Any], pet: dict[str, Any]) -> str:
     </filter>
     <style>
       .mono {{ font-family: 'Fira Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }}
+      .cn {{ font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', sans-serif; }}
       .cat-bob {{ animation: bob 2.6s ease-in-out infinite; transform-origin: 120px 140px; }}
       .tail-wag {{ animation: wag 1.8s ease-in-out infinite; transform-origin: 162px 158px; }}
       .paw-tap {{ animation: tap 0.9s steps(2, end) infinite; }}
@@ -228,7 +230,6 @@ def render_svg(stats: dict[str, Any], pet: dict[str, Any]) -> str:
       }}
     </style>
   </defs>
-
   <rect x="2" y="2" width="756" height="224" rx="14" fill="url(#bgGrad)" stroke="#164e63" stroke-width="1.6"/>
   <rect x="2" y="2" width="756" height="224" rx="14" fill="url(#scanlines)"/>
 
@@ -237,7 +238,7 @@ def render_svg(stats: dict[str, Any], pet: dict[str, Any]) -> str:
   <circle cx="22" cy="18" r="4.5" fill="#00f5d4" class="pulse-dot"/>
   <circle cx="38" cy="18" r="4.5" fill="#06b6d4" fill-opacity="0.7"/>
   <circle cx="54" cy="18" r="4.5" fill="#164e63"/>
-  <text x="72" y="22" class="mono" font-size="11.5" font-weight="600" fill="#22d3ee" letter-spacing="0.8">GEMINI-CAT // PET_OS v2.0</text>
+  <text x="72" y="22" class="cn" font-size="12" font-weight="600" fill="#22d3ee" letter-spacing="0.6">极其猫 // NEKO_OS v2.0 ✦</text>
   <text x="740" y="22" text-anchor="end" class="mono" font-size="10.5" fill="#64748b">SYNCED {now_str}</text>
 
   <rect x="18" y="48" width="206" height="162" rx="10" fill="#040914" stroke="#164e63" stroke-width="1"/>
@@ -298,37 +299,37 @@ def render_svg(stats: dict[str, Any], pet: dict[str, Any]) -> str:
     <rect x="119" y="128" width="4" height="4" fill="#38bdf8"/>
   </g>
 
-  <text x="121" y="201" text-anchor="middle" class="mono" font-size="11" font-weight="600" fill="#cbd5e1">GEMINI-CAT · #{USERNAME.upper()}</text>
+  <text x="121" y="201" text-anchor="middle" class="cn" font-size="11.5" font-weight="600" fill="#cbd5e1">极其猫 · #{USERNAME}</text>
 
   <g transform="translate(242, 48)">
     <text x="0" y="18" class="mono" font-size="17" font-weight="700" fill="#e0f2fe">LV.{pet["level"]:02d}</text>
-    <text x="64" y="18" class="mono" font-size="13" fill="#94a3b8">CYBER COMPANION</text>
+    <text x="64" y="18" class="cn" font-size="13" fill="#94a3b8">星芒猫耳 · 赛博搭档</text>
 
     <rect x="364" y="2" width="134" height="22" rx="11" fill="#082f49" stroke="{pet["mood_badge"]}" stroke-width="1"/>
     <circle cx="378" cy="13" r="3.5" fill="{pet["mood_badge"]}" class="pulse-dot"/>
-    <text x="388" y="17" class="mono" font-size="10.5" font-weight="600" fill="#e0f2fe">{pet["mood_label"]}</text>
+    <text x="388" y="17" class="cn" font-size="11" font-weight="600" fill="#e0f2fe">{pet["mood_label"]}</text>
 
-    <text x="0" y="45" class="mono" font-size="11" fill="#94a3b8">EXP PROGRESS</text>
+    <text x="0" y="45" class="cn" font-size="11" fill="#94a3b8">成长经验值 (EXP)</text>
     <text x="498" y="45" text-anchor="end" class="mono" font-size="11" fill="#22d3ee">{pet["xp_total"]} XP ({pet["exp_pct"]}%)</text>
     <rect x="0" y="53" width="498" height="10" rx="5" fill="#0f172a" stroke="#164e63" stroke-width="1"/>
-    <rect x="2" y="55" width="{max(16, int(round(494 * pet["exp_pct"] / 100)))}" height="6" rx="3" fill="url(#cyanBar)"/>
+    <rect x="2" y="55" width="{bar_fill_w}" height="6" rx="3" fill="url(#cyanBar)"/>
 
     <g transform="translate(0, 76)">
       <rect x="0" y="0" width="158" height="44" rx="8" fill="#040914" stroke="#164e63" stroke-width="1"/>
-      <text x="12" y="17" class="mono" font-size="10" fill="#64748b">CONTRIBUTIONS (1Y)</text>
-      <text x="12" y="35" class="mono" font-size="16" font-weight="700" fill="#00f5d4">{stats["total_contributions"]}</text>
+      <text x="12" y="17" class="cn" font-size="10.5" fill="#64748b">近一年投喂 (1Y)</text>
+      <text x="12" y="36" class="mono" font-size="16" font-weight="700" fill="#00f5d4">{stats["total_contributions"]}</text>
 
       <rect x="170" y="0" width="158" height="44" rx="8" fill="#040914" stroke="#164e63" stroke-width="1"/>
-      <text x="182" y="17" class="mono" font-size="10" fill="#64748b">LAST 7 DAYS</text>
-      <text x="182" y="35" class="mono" font-size="16" font-weight="700" fill="#22d3ee">+{stats["week_contributions"]}</text>
+      <text x="182" y="17" class="cn" font-size="10.5" fill="#64748b">近 7 天活跃</text>
+      <text x="182" y="36" class="mono" font-size="16" font-weight="700" fill="#22d3ee">+{stats["week_contributions"]}</text>
 
       <rect x="340" y="0" width="158" height="44" rx="8" fill="#040914" stroke="#164e63" stroke-width="1"/>
-      <text x="352" y="17" class="mono" font-size="10" fill="#64748b">ACTIVE STREAK</text>
-      <text x="352" y="35" class="mono" font-size="16" font-weight="700" fill="#38bdf8">{stats["streak_days"]} DAYS</text>
+      <text x="352" y="17" class="cn" font-size="10.5" fill="#64748b">连续陪伴</text>
+      <text x="352" y="36" class="mono" font-size="16" font-weight="700" fill="#38bdf8">{stats["streak_days"]} DAYS</text>
     </g>
 
     <rect x="0" y="130" width="498" height="32" rx="8" fill="#040914" stroke="#164e63" stroke-width="1"/>
-    <text x="12" y="150" class="mono" font-size="11.5" fill="#cbd5e1"><tspan fill="#00f5d4">&gt;_</tspan> {pet["dialogue"]}<tspan fill="#22d3ee" class="cursor-blink"> _</tspan></text>
+    <text x="12" y="150" class="cn" font-size="12" fill="#e2f8ff"><tspan class="mono" fill="#00f5d4">&gt;_</tspan> {pet["dialogue"]}<tspan class="mono cursor-blink" fill="#22d3ee"> _</tspan></text>
   </g>
 </svg>
 """
