@@ -331,3 +331,17 @@ def render_svg(stats: dict[str, Any], pet: dict[str, Any]) -> str:
     <text x="12" y="150" class="mono" font-size="11.5" fill="#cbd5e1"><tspan fill="#00f5d4">&gt;_</tspan> {pet["dialogue"]}<tspan fill="#22d3ee" class="cursor-blink"> _</tspan></text>
   </g>
 </svg>
+"""
+
+
+def main() -> None:
+    stats = fetch_github_stats(USERNAME, TOKEN)
+    pet = compute_pet_state(stats)
+    svg = render_svg(stats, pet)
+    OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    OUTPUT_PATH.write_text(svg, encoding="utf-8")
+    print(f"Generated {OUTPUT_PATH} | LV.{pet['level']} | {pet['mood_code']} | {stats}")
+
+
+if __name__ == "__main__":
+    main()
