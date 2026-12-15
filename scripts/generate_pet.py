@@ -7,6 +7,7 @@ import datetime as dt
 import json
 import math
 import os
+import random
 import urllib.request
 from pathlib import Path
 from typing import Any
@@ -15,12 +16,55 @@ USERNAME = os.environ.get("GITHUB_USERNAME", "Oct-Madeline")
 TOKEN = os.environ.get("GITHUB_TOKEN", "")
 OUTPUT_PATH = Path(__file__).resolve().parent.parent / "assets" / "gemini-pet.svg"
 
+DIALOGUE_POOLS: dict[str, list[str]] = {
+    "OVERDRIVE": [
+        "显卡风扇为你轰鸣！今天也是极其极其极其高产的一天喵～",
+        "长年薄茧猫爪接住指令！连击代码输出拉满中喵✦",
+        "哇啊！commit 像紫水晶流星一样砸过来了喵！！",
+        "极其猫已进入星芒超频形态，安比今天也超帅的喵⚡",
+        "敲键盘的手速快出残影啦！别忘了喝口水休息一下喵♡",
+        "紫光终端全功率运转！本喵帮你把 bug 统统咬碎喵～",
+        "灵感条彻底爆表！今天写的每一行都在发紫光喵✨",
+        "呼噜呼噜全速推进中，安比的开源宇宙又变大啦喵！",
+    ],
+    "FOCUSED": [
+        "猫爪接住指令！正陪安比极其认真地织构紫光代码喵～",
+        "星芒雷达已锁定灵感，每一行代码都闪闪发光喵✦",
+        "嘘——安比正在心流领域写代码，极其猫安静守候中喵♪",
+        "黑曜石终端同步中…今天也要做出超好玩的作品喵！",
+        "发现一颗野生灵感碎片！极其猫已帮你叼进脑洞库喵～",
+        "专注力 100%！写完这一段就奖励自己一杯奶茶吧喵♡",
+        "紫晶能量稳步上升，极其猫已准备好随时支援喵⚡",
+        "键盘哒哒响的声音，对极其猫来说是最安心的催眠曲喵♪",
+    ],
+    "CRUISING": [
+        "晃晃尾巴喝口紫晶咖啡，灵感随时极其降临喵♪",
+        "偶尔放空也是为了蓄力！极其猫陪你一起发呆喵～",
+        "在黑曜石星空下巡航中，随时待命接住新点子喵✦",
+        "喵呜～伸个懒腰，今天要折腾什么有趣的小玩具呢？",
+        "已开启低功耗呼噜模式，摸摸猫耳就能加速充能喵♡",
+        "代码写不完也没关系，开心才是最极其重要的事喵！",
+        "悄悄把今天的星光存进黑曜石笔记里啦喵✨",
+        "微风拂过猫耳，适合一边听歌一边写点小东西喵♪",
+    ],
+    "STANDBY": [
+        "极其猫能量告急喵…快 push 一个 commit 投喂本喵吧！",
+        "呼噜呼噜…在紫晶盒子里打盹等安比回来写代码喵🌙",
+        "星芒电池剩余 10%，急需一口新鲜的代码小鱼干喵！",
+        "只要一个 commit，极其猫就能原地满血复活给你看喵⚡",
+        "悄悄探出猫耳瞄一眼…安比今天准备开工了吗喵？",
+        "黑曜石终端待机中，随时准备为你点燃紫色星火喵✦",
+        "哪怕只改一行 README，本喵也会极其开心地摇尾巴喵♡",
+        "蓄力完毕！等安比一声令下就立刻满血出击喵～",
+    ],
+}
+
 
 def fetch_github_stats(username: str, token: str) -> dict[str, Any]:
     """Fetch yearly & 7-day contributions via GraphQL (with REST fallback)."""
     stats: dict[str, Any] = {
-        "total_contributions": 18,
-        "week_contributions": 16,
+        "total_contributions": 21,
+        "week_contributions": 19,
         "streak_days": 1,
         "public_repos": 6,
         "followers": 1,
@@ -118,22 +162,22 @@ def compute_pet_state(stats: dict[str, Any]) -> dict[str, Any]:
         mood_code = "OVERDRIVE"
         mood_label = "极其爆肝中 ⚡"
         mood_badge = "#c084fc"
-        dialogue = "显卡风扇为你轰鸣！今天也是极其极其极其高产的一天喵～"
     elif week >= 4 or streak >= 2:
         mood_code = "FOCUSED"
         mood_label = "极其专注中 ✦"
         mood_badge = "#a855f7"
-        dialogue = "猫爪接住指令！正陪安比极其认真地织构紫光代码喵～"
     elif week >= 1:
         mood_code = "CRUISING"
         mood_label = "巡航摸鱼中 ☕"
         mood_badge = "#8b5cf6"
-        dialogue = "晃晃尾巴喝口紫晶咖啡，灵感随时极其降临喵♪"
     else:
         mood_code = "STANDBY"
         mood_label = "待机充电中 🌙"
         mood_badge = "#d8b4fe"
-        dialogue = "极其猫能量告急喵…快 push 一个 commit 投喂本喵吧！"
+
+    pool = list(DIALOGUE_POOLS[mood_code])
+    random.shuffle(pool)
+    dialogues = pool[:6]
 
     return {
         "level": level,
@@ -142,13 +186,20 @@ def compute_pet_state(stats: dict[str, Any]) -> dict[str, Any]:
         "mood_code": mood_code,
         "mood_label": mood_label,
         "mood_badge": mood_badge,
-        "dialogue": dialogue,
+        "dialogues": dialogues,
     }
 
 
 def render_svg(stats: dict[str, Any], pet: dict[str, Any]) -> str:
     now_str = (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=8)).strftime("%Y-%m-%d %H:%M CST")
     bar_fill_w = max(16, int(round(494 * pet["exp_pct"] / 100)))
+
+    quote_nodes = "\n".join(
+        f'    <text x="12" y="150" class="cn quote-line q-{idx}" font-size="12" fill="#f3e8ff">'
+        f'<tspan class="mono" fill="#c084fc">&gt;_</tspan> {line}'
+        f'<tspan class="mono cursor-blink" fill="#a855f7"> _</tspan></text>'
+        for idx, line in enumerate(pet["dialogues"])
+    )
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="760" height="228" viewBox="0 0 760 228" role="img" aria-label="极其猫 黑曜石紫电子宠物">
   <defs>
@@ -170,6 +221,9 @@ def render_svg(stats: dict[str, Any], pet: dict[str, Any]) -> str:
     <pattern id="scanlines" width="4" height="4" patternUnits="userSpaceOnUse">
       <rect width="4" height="1" fill="#a855f7" fill-opacity="0.045"/>
     </pattern>
+    <clipPath id="dialogueClip">
+      <rect x="6" y="132" width="486" height="28" rx="6"/>
+    </clipPath>
     <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
       <feGaussianBlur stdDeviation="3.2" result="blur"/>
       <feMerge>
@@ -192,6 +246,21 @@ def render_svg(stats: dict[str, Any], pet: dict[str, Any]) -> str:
       .pulse-dot {{ animation: pulse 1.8s ease-in-out infinite; }}
       .cursor-blink {{ animation: cursor 1.1s steps(2, end) infinite; }}
 
+      .quote-line {{ opacity: 0; animation: quoteCycle 30s ease-in-out infinite; }}
+      .q-0 {{ animation-delay: -0.6s; }}
+      .q-1 {{ animation-delay: 4.4s; }}
+      .q-2 {{ animation-delay: 9.4s; }}
+      .q-3 {{ animation-delay: 14.4s; }}
+      .q-4 {{ animation-delay: 19.4s; }}
+      .q-5 {{ animation-delay: 24.4s; }}
+
+      @keyframes quoteCycle {{
+        0% {{ opacity: 0; transform: translateY(5px); }}
+        2% {{ opacity: 1; transform: translateY(0px); }}
+        14.5% {{ opacity: 1; transform: translateY(0px); }}
+        16.6% {{ opacity: 0; transform: translateY(-5px); }}
+        100% {{ opacity: 0; transform: translateY(5px); }}
+      }}
       @keyframes bob {{
         0%, 100% {{ transform: translateY(0px); }}
         50% {{ transform: translateY(-4px); }}
@@ -330,7 +399,9 @@ def render_svg(stats: dict[str, Any], pet: dict[str, Any]) -> str:
     </g>
 
     <rect x="0" y="130" width="498" height="32" rx="8" fill="#0d0a14" stroke="#3b2f5c" stroke-width="1"/>
-    <text x="12" y="150" class="cn" font-size="12" fill="#f3e8ff"><tspan class="mono" fill="#c084fc">&gt;_</tspan> {pet["dialogue"]}<tspan class="mono cursor-blink" fill="#a855f7"> _</tspan></text>
+    <g clip-path="url(#dialogueClip)">
+{quote_nodes}
+    </g>
   </g>
 </svg>
 """
@@ -342,7 +413,7 @@ def main() -> None:
     svg = render_svg(stats, pet)
     OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT_PATH.write_text(svg, encoding="utf-8")
-    print(f"Generated {OUTPUT_PATH} | LV.{pet['level']} | {pet['mood_code']} | {stats}")
+    print(f"Generated {OUTPUT_PATH} | LV.{pet['level']} | {pet['mood_code']} | lines={len(pet['dialogues'])}")
 
 
 if __name__ == "__main__":
