@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate an animated Cyber-Cyan Pixel 极其猫 SVG pet for GitHub Profile."""
+"""Generate an animated Obsidian-Purple Pixel 极其猫 SVG pet for GitHub Profile."""
 
 from __future__ import annotations
 
@@ -19,10 +19,10 @@ OUTPUT_PATH = Path(__file__).resolve().parent.parent / "assets" / "gemini-pet.sv
 def fetch_github_stats(username: str, token: str) -> dict[str, Any]:
     """Fetch yearly & 7-day contributions via GraphQL (with REST fallback)."""
     stats: dict[str, Any] = {
-        "total_contributions": 14,
-        "week_contributions": 12,
+        "total_contributions": 18,
+        "week_contributions": 16,
         "streak_days": 1,
-        "public_repos": 5,
+        "public_repos": 6,
         "followers": 1,
     }
 
@@ -117,22 +117,22 @@ def compute_pet_state(stats: dict[str, Any]) -> dict[str, Any]:
     if week >= 15 or streak >= 5:
         mood_code = "OVERDRIVE"
         mood_label = "极其爆肝中 ⚡"
-        mood_badge = "#00f5d4"
+        mood_badge = "#c084fc"
         dialogue = "显卡风扇为你轰鸣！今天也是极其极其极其高产的一天喵～"
     elif week >= 4 or streak >= 2:
         mood_code = "FOCUSED"
         mood_label = "极其专注中 ✦"
-        mood_badge = "#22d3ee"
-        dialogue = "猫爪接住指令！正陪安比极其认真地写赛博代码喵～"
+        mood_badge = "#a855f7"
+        dialogue = "猫爪接住指令！正陪安比极其认真地织构紫光代码喵～"
     elif week >= 1:
         mood_code = "CRUISING"
         mood_label = "巡航摸鱼中 ☕"
-        mood_badge = "#38bdf8"
-        dialogue = "晃晃尾巴喝口赛博咖啡，灵感随时极其降临喵♪"
+        mood_badge = "#8b5cf6"
+        dialogue = "晃晃尾巴喝口紫晶咖啡，灵感随时极其降临喵♪"
     else:
         mood_code = "STANDBY"
         mood_label = "待机充电中 🌙"
-        mood_badge = "#67e8f9"
+        mood_badge = "#d8b4fe"
         dialogue = "极其猫能量告急喵…快 push 一个 commit 投喂本喵吧！"
 
     return {
@@ -150,25 +150,25 @@ def render_svg(stats: dict[str, Any], pet: dict[str, Any]) -> str:
     now_str = (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=8)).strftime("%Y-%m-%d %H:%M CST")
     bar_fill_w = max(16, int(round(494 * pet["exp_pct"] / 100)))
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="760" height="228" viewBox="0 0 760 228" role="img" aria-label="极其猫 赛博电子宠物">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="760" height="228" viewBox="0 0 760 228" role="img" aria-label="极其猫 黑曜石紫电子宠物">
   <defs>
     <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#050914"/>
-      <stop offset="55%" stop-color="#071221"/>
-      <stop offset="100%" stop-color="#082032"/>
+      <stop offset="0%" stop-color="#0e0c15"/>
+      <stop offset="55%" stop-color="#151125"/>
+      <stop offset="100%" stop-color="#22173d"/>
     </linearGradient>
-    <linearGradient id="cyanBar" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#0891b2"/>
-      <stop offset="55%" stop-color="#06b6d4"/>
-      <stop offset="100%" stop-color="#00f5d4"/>
+    <linearGradient id="purpleBar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6d28d9"/>
+      <stop offset="55%" stop-color="#8b5cf6"/>
+      <stop offset="100%" stop-color="#c084fc"/>
     </linearGradient>
     <linearGradient id="starGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#e0f2fe"/>
-      <stop offset="50%" stop-color="#22d3ee"/>
-      <stop offset="100%" stop-color="#00f5d4"/>
+      <stop offset="0%" stop-color="#f3e8ff"/>
+      <stop offset="50%" stop-color="#c084fc"/>
+      <stop offset="100%" stop-color="#8b5cf6"/>
     </linearGradient>
     <pattern id="scanlines" width="4" height="4" patternUnits="userSpaceOnUse">
-      <rect width="4" height="1" fill="#22d3ee" fill-opacity="0.045"/>
+      <rect width="4" height="1" fill="#a855f7" fill-opacity="0.045"/>
     </pattern>
     <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
       <feGaussianBlur stdDeviation="3.2" result="blur"/>
@@ -230,25 +230,26 @@ def render_svg(stats: dict[str, Any], pet: dict[str, Any]) -> str:
       }}
     </style>
   </defs>
-  <rect x="2" y="2" width="756" height="224" rx="14" fill="url(#bgGrad)" stroke="#164e63" stroke-width="1.6"/>
+
+  <rect x="2" y="2" width="756" height="224" rx="14" fill="url(#bgGrad)" stroke="#3b2f5c" stroke-width="1.6"/>
   <rect x="2" y="2" width="756" height="224" rx="14" fill="url(#scanlines)"/>
 
-  <path d="M 2 16 Q 2 2 16 2 L 744 2 Q 758 2 758 16 L 758 34 L 2 34 Z" fill="#0a1929" fill-opacity="0.9"/>
-  <line x1="2" y1="34" x2="758" y2="34" stroke="#164e63" stroke-width="1"/>
-  <circle cx="22" cy="18" r="4.5" fill="#00f5d4" class="pulse-dot"/>
-  <circle cx="38" cy="18" r="4.5" fill="#06b6d4" fill-opacity="0.7"/>
-  <circle cx="54" cy="18" r="4.5" fill="#164e63"/>
-  <text x="72" y="22" class="cn" font-size="12" font-weight="600" fill="#22d3ee" letter-spacing="0.6">极其猫 // NEKO_OS v2.0 ✦</text>
-  <text x="740" y="22" text-anchor="end" class="mono" font-size="10.5" fill="#64748b">SYNCED {now_str}</text>
+  <path d="M 2 16 Q 2 2 16 2 L 744 2 Q 758 2 758 16 L 758 34 L 2 34 Z" fill="#171226" fill-opacity="0.92"/>
+  <line x1="2" y1="34" x2="758" y2="34" stroke="#3b2f5c" stroke-width="1"/>
+  <circle cx="22" cy="18" r="4.5" fill="#c084fc" class="pulse-dot"/>
+  <circle cx="38" cy="18" r="4.5" fill="#8b5cf6" fill-opacity="0.75"/>
+  <circle cx="54" cy="18" r="4.5" fill="#3b2f5c"/>
+  <text x="72" y="22" class="cn" font-size="12" font-weight="600" fill="#c084fc" letter-spacing="0.6">极其猫 // NEKO_OS v2.0 ✦</text>
+  <text x="740" y="22" text-anchor="end" class="mono" font-size="10.5" fill="#8f88a8">SYNCED {now_str}</text>
 
-  <rect x="18" y="48" width="206" height="162" rx="10" fill="#040914" stroke="#164e63" stroke-width="1"/>
-  <ellipse cx="121" cy="184" rx="60" ry="10" fill="#06b6d4" fill-opacity="0.16"/>
-  <ellipse cx="121" cy="184" rx="38" ry="5" fill="#00f5d4" fill-opacity="0.22"/>
+  <rect x="18" y="48" width="206" height="162" rx="10" fill="#0d0a14" stroke="#3b2f5c" stroke-width="1"/>
+  <ellipse cx="121" cy="184" rx="60" ry="10" fill="#8b5cf6" fill-opacity="0.18"/>
+  <ellipse cx="121" cy="184" rx="38" ry="5" fill="#c084fc" fill-opacity="0.24"/>
 
-  <rect x="38" y="72" width="5" height="5" fill="#22d3ee" class="spark-1"/>
-  <rect x="196" y="84" width="5" height="5" fill="#00f5d4" class="spark-2"/>
-  <rect x="46" y="156" width="4" height="4" fill="#38bdf8" class="spark-3"/>
-  <rect x="188" y="150" width="4" height="4" fill="#22d3ee" class="spark-1"/>
+  <rect x="38" y="72" width="5" height="5" fill="#c084fc" class="spark-1"/>
+  <rect x="196" y="84" width="5" height="5" fill="#d8b4fe" class="spark-2"/>
+  <rect x="46" y="156" width="4" height="4" fill="#8b5cf6" class="spark-3"/>
+  <rect x="188" y="150" width="4" height="4" fill="#c084fc" class="spark-1"/>
 
   <g class="star-float" filter="url(#glow)">
     <path d="M121 53 C122.2 61.5 123.5 62.8 132 64 C123.5 65.2 122.2 66.5 121 75 C119.8 66.5 118.5 65.2 110 64 C118.5 62.8 119.8 61.5 121 53 Z" fill="url(#starGrad)"/>
@@ -256,80 +257,80 @@ def render_svg(stats: dict[str, Any], pet: dict[str, Any]) -> str:
 
   <g class="cat-bob">
     <g class="tail-wag">
-      <rect x="153" y="150" width="16" height="8" fill="#1e293b"/>
-      <rect x="161" y="134" width="8" height="16" fill="#1e293b"/>
-      <rect x="161" y="134" width="8" height="8" fill="#22d3ee"/>
+      <rect x="153" y="150" width="16" height="8" fill="#241e38"/>
+      <rect x="161" y="134" width="8" height="16" fill="#241e38"/>
+      <rect x="161" y="134" width="8" height="8" fill="#a855f7"/>
     </g>
 
-    <rect x="81" y="86" width="16" height="16" fill="#1e293b"/>
-    <rect x="145" y="86" width="16" height="16" fill="#1e293b"/>
-    <rect x="89" y="94" width="8" height="8" fill="#06b6d4"/>
-    <rect x="145" y="94" width="8" height="8" fill="#06b6d4"/>
+    <rect x="81" y="86" width="16" height="16" fill="#241e38"/>
+    <rect x="145" y="86" width="16" height="16" fill="#241e38"/>
+    <rect x="89" y="94" width="8" height="8" fill="#8b5cf6"/>
+    <rect x="145" y="94" width="8" height="8" fill="#8b5cf6"/>
 
-    <rect x="89" y="94" width="64" height="8" fill="#1e293b"/>
-    <rect x="81" y="102" width="80" height="40" fill="#1e293b"/>
-    <rect x="117" y="104" width="8" height="6" fill="#00f5d4"/>
+    <rect x="89" y="94" width="64" height="8" fill="#241e38"/>
+    <rect x="81" y="102" width="80" height="40" fill="#241e38"/>
+    <rect x="117" y="104" width="8" height="6" fill="#d8b4fe"/>
 
-    <rect x="89" y="142" width="64" height="32" fill="#1e293b"/>
-    <rect x="105" y="150" width="32" height="24" fill="#e2f8ff"/>
+    <rect x="89" y="142" width="64" height="32" fill="#241e38"/>
+    <rect x="105" y="150" width="32" height="24" fill="#f3e8ff"/>
 
-    <rect x="85" y="142" width="72" height="8" fill="#06b6d4"/>
-    <rect x="117" y="146" width="8" height="10" fill="#00f5d4"/>
+    <rect x="85" y="142" width="72" height="8" fill="#7c3aed"/>
+    <rect x="117" y="146" width="8" height="10" fill="#c084fc"/>
 
-    <rect x="89" y="170" width="16" height="10" fill="#e2f8ff" class="paw-tap"/>
-    <rect x="137" y="170" width="16" height="10" fill="#e2f8ff"/>
+    <rect x="89" y="170" width="16" height="10" fill="#f3e8ff" class="paw-tap"/>
+    <rect x="137" y="170" width="16" height="10" fill="#f3e8ff"/>
 
-    <rect x="87" y="128" width="8" height="5" fill="#0891b2" fill-opacity="0.85"/>
-    <rect x="147" y="128" width="8" height="5" fill="#0891b2" fill-opacity="0.85"/>
+    <rect x="87" y="128" width="8" height="5" fill="#9333ea" fill-opacity="0.8"/>
+    <rect x="147" y="128" width="8" height="5" fill="#9333ea" fill-opacity="0.8"/>
 
     <g class="eyes-open">
-      <rect x="97" y="114" width="14" height="14" fill="#e0f2fe"/>
-      <rect x="131" y="114" width="14" height="14" fill="#e0f2fe"/>
-      <rect x="101" y="118" width="8" height="8" fill="#00f5d4"/>
-      <rect x="135" y="118" width="8" height="8" fill="#00f5d4"/>
+      <rect x="97" y="114" width="14" height="14" fill="#f3e8ff"/>
+      <rect x="131" y="114" width="14" height="14" fill="#f3e8ff"/>
+      <rect x="101" y="118" width="8" height="8" fill="#a855f7"/>
+      <rect x="135" y="118" width="8" height="8" fill="#a855f7"/>
       <rect x="101" y="118" width="3" height="3" fill="#ffffff"/>
       <rect x="135" y="118" width="3" height="3" fill="#ffffff"/>
     </g>
 
     <g class="eyes-closed">
-      <rect x="97" y="121" width="14" height="4" fill="#22d3ee"/>
-      <rect x="131" y="121" width="14" height="4" fill="#22d3ee"/>
+      <rect x="97" y="121" width="14" height="4" fill="#c084fc"/>
+      <rect x="131" y="121" width="14" height="4" fill="#c084fc"/>
     </g>
 
-    <rect x="119" y="128" width="4" height="4" fill="#38bdf8"/>
+    <rect x="119" y="128" width="4" height="4" fill="#c084fc"/>
   </g>
 
-  <text x="121" y="201" text-anchor="middle" class="cn" font-size="11.5" font-weight="600" fill="#cbd5e1">极其猫 · #{USERNAME}</text>
+  <text x="121" y="201" text-anchor="middle" class="cn" font-size="11.5" font-weight="600" fill="#d4d0e6">极其猫 · #{USERNAME}</text>
 
   <g transform="translate(242, 48)">
-    <text x="0" y="18" class="mono" font-size="17" font-weight="700" fill="#e0f2fe">LV.{pet["level"]:02d}</text>
-    <text x="64" y="18" class="cn" font-size="13" fill="#94a3b8">星芒猫耳 · 赛博搭档</text>
+    <text x="0" y="18" class="mono" font-size="17" font-weight="700" fill="#f3e8ff">LV.{pet["level"]:02d}</text>
+    <text x="64" y="18" class="cn" font-size="13" fill="#a69ec2">星芒猫耳 · 紫晶搭档</text>
 
-    <rect x="364" y="2" width="134" height="22" rx="11" fill="#082f49" stroke="{pet["mood_badge"]}" stroke-width="1"/>
+    <rect x="364" y="2" width="134" height="22" rx="11" fill="#23183d" stroke="{pet["mood_badge"]}" stroke-width="1"/>
     <circle cx="378" cy="13" r="3.5" fill="{pet["mood_badge"]}" class="pulse-dot"/>
-    <text x="388" y="17" class="cn" font-size="11" font-weight="600" fill="#e0f2fe">{pet["mood_label"]}</text>
+    <text x="388" y="17" class="cn" font-size="11" font-weight="600" fill="#f3e8ff">{pet["mood_label"]}</text>
 
-    <text x="0" y="45" class="cn" font-size="11" fill="#94a3b8">成长经验值 (EXP)</text>
-    <text x="498" y="45" text-anchor="end" class="mono" font-size="11" fill="#22d3ee">{pet["xp_total"]} XP ({pet["exp_pct"]}%)</text>
-    <rect x="0" y="53" width="498" height="10" rx="5" fill="#0f172a" stroke="#164e63" stroke-width="1"/>
-    <rect x="2" y="55" width="{bar_fill_w}" height="6" rx="3" fill="url(#cyanBar)"/>
+    <text x="0" y="45" class="cn" font-size="11" fill="#a69ec2">成长经验值 (EXP)</text>
+    <text x="498" y="45" text-anchor="end" class="mono" font-size="11" fill="#c084fc">{pet["xp_total"]} XP ({pet["exp_pct"]}%)</text>
+    <rect x="0" y="53" width="498" height="10" rx="5" fill="#171226" stroke="#3b2f5c" stroke-width="1"/>
+    <rect x="2" y="55" width="{bar_fill_w}" height="6" rx="3" fill="url(#purpleBar)"/>
 
     <g transform="translate(0, 76)">
-      <rect x="0" y="0" width="158" height="44" rx="8" fill="#040914" stroke="#164e63" stroke-width="1"/>
-      <text x="12" y="17" class="cn" font-size="10.5" fill="#64748b">近一年投喂 (1Y)</text>
-      <text x="12" y="36" class="mono" font-size="16" font-weight="700" fill="#00f5d4">{stats["total_contributions"]}</text>
+      <rect x="0" y="0" width="158" height="44" rx="8" fill="#0d0a14" stroke="#3b2f5c" stroke-width="1"/>
+      <text x="12" y="17" class="cn" font-size="10.5" fill="#8f88a8">近一年投喂 (1Y)</text>
+      <text x="12" y="36" class="mono" font-size="16" font-weight="700" fill="#c084fc">{stats["total_contributions"]}</text>
 
-      <rect x="170" y="0" width="158" height="44" rx="8" fill="#040914" stroke="#164e63" stroke-width="1"/>
-      <text x="182" y="17" class="cn" font-size="10.5" fill="#64748b">近 7 天活跃</text>
-      <text x="182" y="36" class="mono" font-size="16" font-weight="700" fill="#22d3ee">+{stats["week_contributions"]}</text>
+      <rect x="170" y="0" width="158" height="44" rx="8" fill="#0d0a14" stroke="#3b2f5c" stroke-width="1"/>
+      <text x="182" y="17" class="cn" font-size="10.5" fill="#8f88a8">近 7 天活跃</text>
+      <text x="182" y="36" class="mono" font-size="16" font-weight="700" fill="#a855f7">+{stats["week_contributions"]}</text>
 
-      <rect x="340" y="0" width="158" height="44" rx="8" fill="#040914" stroke="#164e63" stroke-width="1"/>
-      <text x="352" y="17" class="cn" font-size="10.5" fill="#64748b">连续陪伴</text>
-      <text x="352" y="36" class="mono" font-size="16" font-weight="700" fill="#38bdf8">{stats["streak_days"]} DAYS</text>
+      <rect x="340" y="0" width="158" height="44" rx="8" fill="#0d0a14" stroke="#3b2f5c" stroke-width="1"/>
+      <text x="352" y="17" class="cn" font-size="10.5" fill="#8f88a8">连续陪伴</text>
+      <text x="352" y="36" class="mono" font-size="16" font-weight="700" fill="#d8b4fe">{stats["streak_days"]} DAYS</text>
     </g>
 
-    <rect x="0" y="130" width="498" height="32" rx="8" fill="#040914" stroke="#164e63" stroke-width="1"/>
-    <text x="12" y="150" class="cn" font-size="12" fill="#e2f8ff"><tspan class="mono" fill="#00f5d4">&gt;_</tspan> {pet["dialogue"]}<tspan class="mono cursor-blink" fill="#22d3ee"> _</tspan></text>
+    <rect x="0" y="130" width="498" height="32" rx="8" fill="#0d0a14" stroke="#3b2f5c" stroke-width="1"/>
+    <text x="12" y="150" class="cn" font-size="12" fill="#f3e8ff"><tspan class="mono" fill="#c084fc">&gt;_</tspan> {pet["dialogue"]}<tspan class="mono cursor-blink" fill="#a855f7"> _</tspan></text>
   </g>
 </svg>
 """
